@@ -1,0 +1,82 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETFramework,Version=v4.8": {
+      "Biblioteca.Dominio/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "compile": {
+          "bin/placeholder/Biblioteca.Dominio.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Biblioteca.Dominio.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Biblioteca.Dominio/1.0.0": {
+      "type": "project",
+      "path": "../Biblioteca.Dominio/Biblioteca.Dominio.csproj",
+      "msbuildProject": "../Biblioteca.Dominio/Biblioteca.Dominio.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    ".NETFramework,Version=v4.8": [
+      "Biblioteca.Dominio >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\lforni\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\Biblioteca.Datos\\Biblioteca.Datos.csproj",
+      "projectName": "Biblioteca.Datos",
+      "projectPath": "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\Biblioteca.Datos\\Biblioteca.Datos.csproj",
+      "packagesPath": "C:\\Users\\lforni\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\Biblioteca.Datos\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\NuGet.Config",
+        "C:\\Users\\lforni\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\NuGet.config"
+      ],
+      "originalTargetFrameworks": [
+        "net48"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "projectReferences": {
+            "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\Biblioteca.Dominio\\Biblioteca.Dominio.csproj": {
+              "projectPath": "C:\\Users\\lforni\\OneDrive - ITsynch\\Desktop\\Taller de Programacion\\Biblioteca\\Biblioteca.Dominio\\Biblioteca.Dominio.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net48": {
+        "targetAlias": "net48",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.321\\RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

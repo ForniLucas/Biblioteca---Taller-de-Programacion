@@ -1,0 +1,15 @@
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Datos.dll
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Datos.pdb
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Datos.xml
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Dominio.dll
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Dominio.pdb
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\bin\Debug\net48\Biblioteca.Dominio.xml
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.csproj.AssemblyReference.cache
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.AssemblyInfoInputs.cache
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.AssemblyInfo.cs
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.csproj.CoreCompileInputs.cache
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Bibliote.7016963B.Up2Date
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.dll
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.xml
+C:\Users\lforni\OneDrive - ITsynch\Desktop\Taller de Programacion\Biblioteca\Biblioteca.Datos\obj\Debug\net48\Biblioteca.Datos.pdb

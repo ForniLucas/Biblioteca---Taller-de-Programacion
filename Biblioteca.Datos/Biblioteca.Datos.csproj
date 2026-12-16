@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Solo interfaces: qué se puede guardar y consultar, sin decir con qué tecnología. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>Biblioteca.Datos</RootNamespace>
+    <AssemblyName>Biblioteca.Datos</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Biblioteca.Dominio\Biblioteca.Dominio.csproj" />
+  </ItemGroup>
+
+</Project>

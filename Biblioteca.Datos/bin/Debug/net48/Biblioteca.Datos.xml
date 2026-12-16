@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Biblioteca.Datos</name>
+    </assembly>
+    <members>
+        <member name="T:Biblioteca.Datos.IRepositorio`1">
+            <summary>
+            Operaciones repositorio
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorio`1.Obtener(System.Int32)">
+            <summary>
+            Busca una entidad por su id, con los datos relacionados que hacen falta para usarla.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorio`1.ObtenerTodos">
+            <summary>
+            Trae todas las entidades del tipo.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorio`1.Agregar(`0)">
+            <summary>
+            Agrega una entidad nueva. 
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorio`1.Baja(`0)">
+            <summary>
+            Elimina la entidad de la db.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IRepositorioAviso">
+            <summary>
+            Acceso al registro de avisos enviados. 
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IRepositorioEjemplar">
+            <summary>
+            Acceso a los ejemplares (copias físicas).
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioEjemplar.BuscarDisponibles(System.String)">
+            <summary>
+            Busca ejemplares disponibles por título o autor de su libro.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IRepositorioLibro">
+            <summary>
+            Acceso a los libros
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioLibro.ObtenerPorIdCatalogo(System.String)">
+            <summary>
+            Busca un libro por su identificador en el catálogo
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioLibro.Buscar(System.String)">
+            <summary>
+            Busca libros por título o autor.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IRepositorioPrestamo">
+            <summary>
+            Acceso a los préstamos.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioPrestamo.ObtenerActivos(System.String)">
+            <summary>
+            Busca préstamos sin devolver por nombre o apellido del usuario, o por título del libro.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioPrestamo.ObtenerActivosDe(System.Int32)">
+            <summary>
+            Trae los préstamos sin devolver de un usuario.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioPrestamo.ObtenerQueVencenEntre(System.DateTime,System.DateTime)">
+            <summary>
+            Trae los préstamos sin devolver que vencen entre dos fechas, ambas incluidas.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioPrestamo.ObtenerPendientesDeAviso(System.DateTime)">
+            <summary>
+            Trae los préstamos sin devolver que vencen hasta <paramref name="fechaLimite"/> y todavía
+            no tienen un aviso enviado con éxito. Los que tuvieron un error se vuelven a traer.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IRepositorioUsuario">
+            <summary>
+            Acceso a los usuarios, administradores y simples.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioUsuario.ObtenerAdministrador(System.String)">
+            <summary>
+            Busca un administrador por su nombre de usuario, para el inicio de sesión.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioUsuario.ObtenerPorDni(System.String)">
+            <summary>
+            Busca un usuario de cualquier tipo por DNI, para no repetirlo.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioUsuario.Buscar(System.String)">
+            <summary>
+            Busca usuarios de los dos tipos por nombre o apellido.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IRepositorioUsuario.BuscarUsuario(System.String)">
+            <summary>
+            solo usuarios simples
+            </summary>
+        </member>
+        <member name="T:Biblioteca.Datos.IUnidadDeTrabajo">
+            <summary>
+            patrón Unit of Work
+            </summary>
+        </member>
+        <member name="P:Biblioteca.Datos.IUnidadDeTrabajo.Usuarios">
+            <summary>Usuarios, administradores y simples.</summary>
+        </member>
+        <member name="P:Biblioteca.Datos.IUnidadDeTrabajo.Libros">
+            <summary>Libros </summary>
+        </member>
+        <member name="P:Biblioteca.Datos.IUnidadDeTrabajo.Ejemplares">
+            <summary>Ejemplares de los libros.</summary>
+        </member>
+        <member name="P:Biblioteca.Datos.IUnidadDeTrabajo.Prestamos">
+            <summary>Préstamos.</summary>
+        </member>
+        <member name="P:Biblioteca.Datos.IUnidadDeTrabajo.Avisos">
+            <summary>Registro de avisos de vencimiento.</summary>
+        </member>
+        <member name="M:Biblioteca.Datos.IUnidadDeTrabajo.Completo">
+            <summary>
+            Guarda todos los cambios pendientes de una vez
+            </summary>
+        </member>
+    </members>
+</doc>

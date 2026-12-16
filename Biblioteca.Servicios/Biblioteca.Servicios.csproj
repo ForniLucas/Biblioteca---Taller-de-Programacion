@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Servicios por área (la fachada que usa la interfaz), catálogo online y medios de aviso. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>Biblioteca.Servicios</RootNamespace>
+    <AssemblyName>Biblioteca.Servicios</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lee las respuestas JSON de Open Library, como el ejemplo de la cátedra (openlibrary-test-client) -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Biblioteca.Dominio\Biblioteca.Dominio.csproj" />
+    <ProjectReference Include="..\Biblioteca.Datos\Biblioteca.Datos.csproj" />
+  </ItemGroup>
+
+</Project>
