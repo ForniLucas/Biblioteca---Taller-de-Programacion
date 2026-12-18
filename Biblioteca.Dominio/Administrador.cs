@@ -19,13 +19,13 @@ namespace Biblioteca.Dominio
             : base(nombre, apellido, dni, email, telefono)
         {
             NombreUsuario = nombreUsuario;
-            Contrasenia = contrasenia;
+            Contrasenia = BCrypt.Net.BCrypt.HashPassword(contrasenia);
         }
 
         /// <summary>cuenta</summary>
         public string NombreUsuario { get; private set; }
 
-        /// <summary>Contrasenia, texto plano.</summary>
+        /// <summary>Contrasenia.</summary>
         public string Contrasenia { get; private set; }
 
         /// <summary>
@@ -34,7 +34,7 @@ namespace Biblioteca.Dominio
   
         public bool VerificarContrasenia(string contrasenia)
         {
-            return Contrasenia == contrasenia;
+            return BCrypt.Net.BCrypt.Verify(contrasenia, Contrasenia);
         }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Biblioteca.Dominio
 
         public void CambiarContrasenia(string contrasenia)
         {
-            Contrasenia = contrasenia;
+            Contrasenia = BCrypt.Net.BCrypt.HashPassword(contrasenia);
         }
     }
 }
