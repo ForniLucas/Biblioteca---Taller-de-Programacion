@@ -1,0 +1,802 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Biblioteca</name>
+    </assembly>
+    <members>
+        <member name="T:Biblioteca.UI.Estilo.Imagenes">
+            <summary>
+            Carga las ilustraciones
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Login">
+            <summary>Búho de la pantalla de inicio de sesión: mira de frente y da la bienvenida.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Logo">
+            <summary>Logo del menú lateral de la ventana principal.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Festejo">
+            <summary>Festeja: algo salió bien, por ejemplo un préstamo o un libro importado.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Familia">
+            <summary>Tres búhos: alguien nuevo se suma a la biblioteca.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Mensajero">
+            <summary>Con auriculares: los avisos de vencimiento salieron.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Atento">
+            <summary>Atento: pregunta antes de una acción o avisa que falta un dato.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Alarmado">
+            <summary>Con los ojos bien abiertos: advierte antes de algo que no se puede deshacer.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Enojado">
+            <summary>Con el ceño fruncido: una regla del negocio no deja hacer la acción.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Preocupado">
+            <summary>Preocupado: el problema viene de afuera (sin conexión) o es un error inesperado.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Resignado">
+            <summary>Sereno: la acción se registró, pero con una penalidad.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.Tranquilo">
+            <summary>Tranquilo, de noche: no hay nada pendiente.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.SinResultados">
+            <summary>De costado, yéndose: una búsqueda no encontró nada.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Imagenes.SinPortada">
+            <summary>Desdibujado: falta la imagen, por ejemplo la portada de un libro.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Estilo.Imagenes.Cargar(System.String)">
+            <summary>
+            Devuelve la imagen embebida con el nombre indicado, o null si no existe
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Estilo.Imagenes.Descargar(System.String)">
+            <summary>
+            Descarga una imagen de internet, por ejemplo la portada de un libro, sin congelar la pantalla.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Estilo.Tema">
+            <summary>
+            Centraliza los colores para que todas las pantallas se vean consistentes.estilo Sci-Hub
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Rojo">
+            <summary>Rojo principal (dk1 / hlink del tema, #890000). Menú, títulos y botones primarios.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.RojoProfundo">
+            <summary>Rojo profundo (accent6, #660000). Hover y botón de menú activo.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.RojoVivo">
+            <summary>Rojo vivo (accent5, #CC0000). Errores y avisos urgentes.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.RojoSuave">
+            <summary>Rojo suave (accent4, #E06666). Advertencias.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Rosa">
+            <summary>Rosa (accent3, #F4CCCC). Selección y filas destacadas.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Crema">
+            <summary>Crema (lt1, #E2D5C3). Fondo general de las pantallas.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.CremaTarjeta">
+            <summary>Crema de tarjeta (accent1, #E3D4C4). Cabecera y filas alternas.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Papel">
+            <summary>Papel (#F5EFE6, tono derivado más claro del crema). Tarjetas y campos de texto.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Arena">
+            <summary>Arena (accent2, #B4A794). Bordes y líneas divisorias.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Gris">
+            <summary>Gris (dk2, #595959). Texto de cuerpo.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Turquesa">
+            <summary>Turquesa (folHlink, #0097A7). Acento informativo, usar con moderación.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Cuerpo">
+            <summary>Texto normal (Segoe UI 10).</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Encabezado">
+            <summary>Encabezados de grilla y textos destacados (Segoe UI 10, negrita).</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Chico">
+            <summary>Aclaraciones (Segoe UI 9).</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Estilo.Tema.Etiqueta">
+            <summary>Etiquetas de los campos y aclaraciones que tienen que destacarse (Segoe UI 9, negrita).</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Estilo.Tema.EstilarGrilla(System.Windows.Forms.DataGridView)">
+            <summary>
+            Aplica el estilo de la aplicación a una grilla
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Estilo.Tema.PrepararBotones(System.Windows.Forms.Control)">
+            <summary>
+            Hace que los botones de una pantalla se vean apagados mientras están deshabilitados
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Estilo.Tema.MarcarBotonMenu(System.Windows.Forms.Button,System.Boolean)">
+            <summary>
+            Marca visualmente un botón del menú lateral como activo o inactivo.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FichaLibro">
+            <summary>
+            Ficha de un libro: título, autor, portada, editorial, año e ISBN. La usan <see cref="T:Biblioteca.UI.Formularios.FormLibros"/>
+            y <see cref="T:Biblioteca.UI.Formularios.FormImportarLibro"/>.
+            </summary>
+            <remarks>
+            La portada ocupa todo el lugar que dejan los textos, así que crece con la ventana.
+            </remarks>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FichaLibro.MargenBuho">
+            <summary>Margen de los búhos: van más chicos que una portada, para no pesar más que el texto.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.#ctor">
+            <summary>
+            Crea la ficha en blanco.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.Mostrar(System.String,System.String,System.String,System.Nullable{System.Int32},System.String)">
+            <summary>
+            Muestra los datos de un libro. La portada llega después, con <see cref="M:Biblioteca.UI.Formularios.FichaLibro.MostrarPortada(System.Drawing.Image)"/>.
+            </summary>
+            <param name="titulo">Título.</param>
+            <param name="autor">Autor o autores, o null.</param>
+            <param name="editorial">Editorial, o null.</param>
+            <param name="anio">Año de publicación, o null.</param>
+            <param name="isbn">ISBN, o null.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.MostrarPortada(System.Drawing.Image)">
+            <summary>
+            Muestra la portada del libro.
+            </summary>
+            <param name="portada">La portada, o null si el libro no tiene o no se pudo descargar.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.MostrarSinResultados(System.String)">
+            <summary>
+            Avisa en la misma ficha que una búsqueda no encontró libros.
+            </summary>
+            <param name="mensaje">El aviso, que va en el lugar del título.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FichaLibro.components">
+            <summary>Variable del diseñador necesaria.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+            <param name="disposing">true si los recursos administrados se deben desechar; false en caso contrario.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FichaLibro.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormDevolucion">
+            <summary>
+            Registro de devoluciones: se elige un préstamo activo, se indica el estado del ejemplar
+            y se muestra cómo impacta en el puntaje del lector.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormDevolucion.calendario">
+            <summary>
+            Solo para la vista previa de los días de mora y los puntos; al registrar la devolución,
+            el servicio los calcula con las mismas reglas.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormDevolucion.reglaPuntaje">
+            <summary>Solo para la vista previa de los puntos.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.#ctor(Biblioteca.Servicios.ServicioPrestamo)">
+            <summary>
+            Crea la pantalla de devoluciones y carga los préstamos activos.
+            </summary>
+            <param name="servicioPrestamo">Servicio de préstamos.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.CargarPrestamos">
+            <summary>
+            Llena la grilla con los préstamos activos que coinciden con la búsqueda. Cada fila guarda
+            su préstamo en <c>Tag</c>.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.PrestamoElegido">
+            <summary>
+            Devuelve el préstamo de la fila elegida, o null si no hay ninguna (o si la grilla se está
+            llenando y la fila todavía no tiene el préstamo en el Tag).
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.ActualizarPuntos">
+            <summary>
+            Muestra cuántos puntos va a sumar o restar la devolución, con las reglas de <see cref="T:Biblioteca.Dominio.ReglaPuntaje"/>.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormDevolucion.components">
+            <summary>Variable del diseñador.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormDevolucion.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormImportarLibro">
+            <summary>
+            Ventana para importar un libro de Open Library: se busca, se elige un resultado y se indica cuántos
+            ejemplares tiene la biblioteca.
+            </summary>
+            <remarks>
+            Se abre encima de <see cref="T:Biblioteca.UI.Formularios.FormLibros"/> con <c>ShowDialog</c>. Devuelve <c>DialogResult.OK</c> si se
+            importó un libro, que queda en <see cref="P:Biblioteca.UI.Formularios.FormImportarLibro.Importado"/>. "Cancelar" y Esc la cierran sin cambiar nada.
+            </remarks>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormImportarLibro.enBiblioteca">
+            <summary>Libros de la biblioteca; sirven para saber si un resultado ya está importado.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormImportarLibro.elegido">
+            <summary>Resultado elegido, o null si todavía no hay ninguno.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.#ctor(Biblioteca.Servicios.ServicioLibro)">
+            <summary>
+            Crea la ventana con la ficha en blanco y el cursor en la búsqueda.
+            </summary>
+            <param name="servicioLibro">Servicio de libros.</param>
+        </member>
+        <member name="P:Biblioteca.UI.Formularios.FormImportarLibro.Importado">
+            <summary>El libro importado, o null si se canceló.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.btnBuscar_Click(System.Object,System.EventArgs)">
+            <summary>
+            Busca en el catálogo por título, autor o ISBN. La consulta a internet se hace en otro hilo
+            (<c>Task.Run</c>) para que la ventana no se congele y se pueda cancelar.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.MostrarResultados(Biblioteca.Servicios.LibroCatalogo[],System.String)">
+            <summary>
+            Llena la lista con los resultados y elige el primero. Si no hay ninguno, la ficha lo dice.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.ActualizarAcciones">
+            <summary>
+            Deja importar solo si hay un resultado elegido que todavía no está en la biblioteca. Si ya está, lo dice.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.MostrarElegido">
+            <summary>
+            Completa la ficha con el resultado elegido. La portada se descarga en segundo plano.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormImportarLibro.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormImportarLibro.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormInicio">
+            <summary>
+            Pantalla de bienvenida con indicadores rápidos y accesos directos.
+            </summary>
+        </member>
+        <member name="E:Biblioteca.UI.Formularios.FormInicio.NavegarA">
+            <summary>
+            Se dispara cuando el usuario pide ir a otra pantalla desde un acceso rápido.
+            Valores posibles: "prestamo", "devolucion", "reporte".
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormInicio.#ctor(Biblioteca.Servicios.ServicioUsuario,Biblioteca.Servicios.ServicioLibro,Biblioteca.Servicios.ServicioPrestamo)">
+            <summary>
+            Crea la pantalla de inicio con la fecha de hoy y los indicadores, que se cuentan con
+            las búsquedas de los servicios.
+            </summary>
+            <param name="servicioUsuario">Servicio de usuarios.</param>
+            <param name="servicioLibro">Servicio de libros.</param>
+            <param name="servicioPrestamo">Servicio de préstamos.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormInicio.components">
+            <summary>Variable del diseñador</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormInicio.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormInicio.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormLibros">
+            <summary>
+            Libros de la biblioteca. A la izquierda están la lista y los ejemplares del libro elegido; a la
+            derecha, su ficha con la portada. Los libros nuevos se traen con <see cref="T:Biblioteca.UI.Formularios.FormImportarLibro"/>.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormLibros.portadas">
+            <summary>
+            Portadas ya pedidas, por id de libro (null si no tiene), para no pedirlas de nuevo mientras la
+            pantalla está abierta.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormLibros.libro">
+            <summary>Libro elegido, o null si la lista está vacía.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormLibros.llenando">
+            <summary>Evita que, mientras se llena la lista, el cambio de selección cambie el libro elegido.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.#ctor(Biblioteca.Servicios.ServicioLibro)">
+            <summary>
+            Crea la pantalla con todos los libros y el primero elegido.
+            </summary>
+            <param name="servicioLibro">Servicio de libros.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.CargarLibros">
+            <summary>
+            Llena la lista con los libros que coinciden con la búsqueda y muestra el elegido. Si el que estaba
+            elegido no está en la lista, pasa a ser el primero.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.MostrarLibro">
+            <summary>
+            Muestra los ejemplares y la ficha del libro elegido. La portada se pide en segundo plano para que
+            la pantalla no se congele.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.BuscarPortada(Biblioteca.Dominio.Libro)">
+            <summary>
+            Busca la portada en el catálogo, porque la base no la guarda: por el ISBN o, si el libro no tiene, por el título.
+            </summary>
+            <param name="buscado">Libro del que se busca la portada.</param>
+            <returns>La portada, o null si no tiene o no hay conexión.</returns>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.MostrarEjemplares">
+            <summary>
+            Llena la lista de ejemplares del libro elegido, sin los dados de baja. Ninguno viene marcado, para
+            no dar de baja uno por error.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.btnImportar_Click(System.Object,System.EventArgs)">
+            <summary>
+            Abre la ventana para importar. Si se importó un libro, queda elegido en la lista.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.ElegirEnLista(Biblioteca.Dominio.Libro)">
+            <summary>
+            Vuelve a cargar la lista con un libro elegido. Borra la búsqueda, porque el libro es nuevo o cambió
+            sus datos y podría no coincidir.
+            </summary>
+            <param name="elegido">Libro que tiene que quedar elegido.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormLibros.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLibros.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormLogin">
+            <summary>
+            Pantalla de inicio de sesión. Solo los usuarios administradores pueden operar el sistema.
+            </summary>
+        </member>
+        <member name="P:Biblioteca.UI.Formularios.FormLogin.UsuarioIngresado">
+            <summary>Nombre del usuario que inició sesión correctamente.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLogin.#ctor(Biblioteca.Servicios.ServicioUsuario)">
+            <summary>
+            Crea la pantalla de inicio de sesión.
+            </summary>
+            <param name="servicioUsuario">Servicio que comprueba usuario y contraseña.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormLogin.components">
+            <summary>Variable del diseñador</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLogin.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormLogin.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormMensaje">
+            <summary>
+            Cartel de la aplicación: reemplaza a <see cref="T:System.Windows.Forms.MessageBox"/> con el estilo del login
+            y un búho que muestra qué tipo de mensaje es.
+            </summary>
+            <remarks>
+            Se usa con los métodos estáticos <see cref="M:Biblioteca.UI.Formularios.FormMensaje.Exito(System.String,System.String,System.String)"/>, <see cref="M:Biblioteca.UI.Formularios.FormMensaje.Informar(System.String,System.String,System.String)"/>, <see cref="M:Biblioteca.UI.Formularios.FormMensaje.Error(System.String,System.String,System.String)"/>
+            y <see cref="M:Biblioteca.UI.Formularios.FormMensaje.Confirmar(System.String,System.String,System.String,System.String)"/>. Enter elige el botón rojo y Esc cierra o cancela.
+            El borde rojo es el fondo del formulario, que se ve por el margen (<c>Padding</c>): más ancho a la
+            izquierda, como el lomo de un libro. Los búhos van sobre papel claro porque sobre el rojo no se ven.
+            </remarks>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.#ctor(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Arma el cartel y ajusta su alto al largo del texto.
+            </summary>
+            <param name="buho">Imagen del búho (una constante de <see cref="T:Biblioteca.UI.Estilo.Imagenes"/>).</param>
+            <param name="titulo">Título del cartel.</param>
+            <param name="texto">Texto del mensaje.</param>
+            <param name="aceptar">Texto del botón principal.</param>
+            <param name="cancelar">Texto del botón para cancelar, o null si el cartel solo informa.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.Exito(System.String,System.String,System.String)">
+            <summary>
+            Muestra que una acción salió bien.
+            </summary>
+            <param name="titulo">Qué pasó, en pocas palabras.</param>
+            <param name="texto">El detalle.</param>
+            <param name="buho">Búho del cartel; por defecto, el que festeja.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.Informar(System.String,System.String,System.String)">
+            <summary>
+            Avisa algo que no es un error, por ejemplo que falta un dato o que una búsqueda no encontró nada.
+            </summary>
+            <param name="titulo">Qué pasa, en pocas palabras.</param>
+            <param name="texto">El detalle.</param>
+            <param name="buho">Búho del cartel; por defecto, el atento.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.Error(System.String,System.String,System.String)">
+            <summary>
+            Explica por qué no se pudo hacer una acción.
+            </summary>
+            <param name="titulo">Qué no se pudo hacer.</param>
+            <param name="texto">El motivo; normalmente, el mensaje de la excepción del negocio.</param>
+            <param name="buho">Búho del cartel; por defecto, el enojado. Para problemas de conexión, el preocupado.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.Confirmar(System.String,System.String,System.String,System.String)">
+            <summary>
+            Pide confirmación antes de una acción.
+            </summary>
+            <param name="titulo">La acción que se va a hacer.</param>
+            <param name="texto">Qué consecuencias tiene.</param>
+            <param name="accion">Texto del botón que confirma, por ejemplo "Dar de baja".</param>
+            <param name="buho">Búho del cartel; por defecto, el atento. Para lo que no se puede deshacer, el alarmado.</param>
+            <returns>true si se eligió la acción; false si se canceló.</returns>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormMensaje.components">
+            <summary>Variable del diseñador</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormMensaje.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormNotificaciones">
+            <summary>
+            Registro de los avisos de vencimiento, envío manual de los pendientes y reenvío de un aviso elegido.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.#ctor(Biblioteca.Servicios.ServicioNotificacion)">
+            <summary>
+            Crea la pantalla de notificaciones y carga el registro de avisos.
+            </summary>
+            <param name="servicioNotificacion">Servicio de avisos de vencimiento.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.CargarRegistro">
+            <summary>
+            Llena la grilla con el registro de avisos, filtrado según el combo (todas, enviadas o con error).
+            Cada fila guarda su aviso en <c>Tag</c>.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.btnEnviarPendientes_Click(System.Object,System.EventArgs)">
+            <summary>
+            Envía todos los avisos pendientes (<see cref="M:Biblioteca.Servicios.ServicioNotificacion.EnviarPendientes"/>) y dice cuántos se registraron.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.btnEnviarSeleccionado_Click(System.Object,System.EventArgs)">
+            <summary>
+            Vuelve a enviar el aviso del préstamo elegido (<see cref="M:Biblioteca.Servicios.ServicioNotificacion.EnviarPendiente(System.Int32)"/>),
+            por ejemplo uno que salió con error.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormNotificaciones.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNotificaciones.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormNuevoUsuario">
+            <summary>
+            Ventana para registrar un usuario: un lector (usuario simple) o un administrador, que además tiene
+            usuario y contraseña para iniciar sesión.
+            </summary>
+            <remarks>
+            Se abre encima de <see cref="T:Biblioteca.UI.Formularios.FormUsuarios"/> con <c>ShowDialog</c>. Devuelve <c>DialogResult.OK</c> si se
+            registró el usuario, que queda en <see cref="P:Biblioteca.UI.Formularios.FormNuevoUsuario.Registrado"/>. Los errores se muestran dentro de la ventana,
+            como en el inicio de sesión. "Cancelar" y Esc la cierran sin registrar nada.
+            </remarks>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.#ctor(Biblioteca.Servicios.ServicioUsuario)">
+            <summary>
+            Crea la ventana con los campos vacíos, para un lector.
+            </summary>
+            <param name="servicioUsuario">Servicio de usuarios.</param>
+        </member>
+        <member name="P:Biblioteca.UI.Formularios.FormNuevoUsuario.Registrado">
+            <summary>El usuario registrado, o null si se canceló.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.MostrarCuenta">
+            <summary>
+            Muestra el usuario y la contraseña solo para un administrador: los lectores no inician sesión.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.btnRegistrar_Click(System.Object,System.EventArgs)">
+            <summary>
+            Registra el usuario con <see cref="M:Biblioteca.Servicios.ServicioUsuario.Alta(Biblioteca.Dominio.Usuario)"/>. Si falta un dato, o si el servicio lo
+            rechaza porque el DNI o el nombre de usuario ya existen, lo dice en la ventana y no la cierra.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.PrimerCampoVacio">
+            <summary>
+            Busca el primer dato obligatorio que está vacío. El teléfono no es obligatorio.
+            </summary>
+            <returns>El campo vacío, o null si están todos completos.</returns>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormNuevoUsuario.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormNuevoUsuario.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormPrestamo">
+            <summary>
+            Registro de un préstamo. A la izquierda se buscan el lector y el libro; a la derecha, la ficha
+            se completa con lo elegido: los préstamos que ya tiene el lector, el ejemplar, los días hábiles
+            (de 5 al máximo que permite su puntaje) y el vencimiento.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrestamo.calendario">
+            <summary>
+            Solo para mostrar el vencimiento antes de confirmar; al prestar, el servicio lo calcula con las mismas reglas.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrestamo.lector">
+            <summary>Lector elegido, o <c>null</c> mientras no se eligió ninguno.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrestamo.ejemplares">
+            <summary>Ejemplares disponibles del libro elegido, en el mismo orden que <c>cboEjemplar</c>.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrestamo.llenando">
+            <summary>
+            Evita que, mientras se llena una grilla, el cambio de selección cambie lo elegido en la ficha.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.#ctor(Biblioteca.Servicios.ServicioPrestamo,Biblioteca.Servicios.ServicioUsuario)">
+            <summary>
+            Crea la pantalla de nuevo préstamo, con la ficha vacía.
+            </summary>
+            <param name="servicioPrestamo">Servicio de préstamos.</param>
+            <param name="servicioUsuario">Servicio de usuarios, para buscar los lectores.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.CargarLectores">
+            <summary>
+            Llena la grilla con los lectores activos que coinciden con la búsqueda (a los dados de baja no se les presta).
+            Si el lector elegido sigue en la lista, queda marcado.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.CargarLibros">
+            <summary>
+            Llena la grilla con un renglón por libro que tiene ejemplares disponibles. Cada fila guarda en
+            <c>Tag</c> esos ejemplares, del número más bajo al más alto.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.MarcarElegido(System.Windows.Forms.DataGridView,System.Func{System.Windows.Forms.DataGridViewRow,System.Boolean})">
+            <summary>
+            Deja marcada la fila de lo que ya está en la ficha, o ninguna si no está en la lista.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.MostrarLector">
+            <summary>
+            Completa la ficha con el lector elegido: sus datos, los libros que ya tiene (los vencidos, en rojo)
+            y hasta cuántos días hábiles puede llevarse uno nuevo según su puntaje.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.MostrarLibro">
+            <summary>
+            Completa la ficha con el libro elegido y sus ejemplares disponibles. Viene elegido el de número
+            más bajo; se cambia si el que se lleva el lector es otro.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.ActualizarVencimiento">
+            <summary>
+            Muestra el vencimiento según los días hábiles elegidos, y habilita "Prestar" cuando la ficha está completa.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.btnPrestar_Click(System.Object,System.EventArgs)">
+            <summary>
+            Registra el préstamo. Si no se cumplen las condiciones (ejemplar no disponible, usuario dado de
+            baja, préstamos vencidos o más de 3 a la vez), el servicio lanza una excepción con el aviso.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrestamo.components">
+            <summary>Variable del diseñador</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrestamo.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormPrincipal">
+            <summary>
+            Ventana principal: menú lateral rojo y un panel de contenido donde se
+            muestran las distintas pantallas embebidas.
+            </summary>
+            <remarks>
+            También revisa los avisos de vencimiento: al abrirse y después cada 12 horas (<c>timerAvisos</c>).
+            </remarks>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.#ctor(System.String,Biblioteca.Servicios.ServicioUsuario,Biblioteca.Servicios.ServicioLibro,Biblioteca.Servicios.ServicioPrestamo,Biblioteca.Servicios.ServicioNotificacion)">
+            <summary>
+            Crea la ventana principal para el administrador que inició sesión.
+            </summary>
+            <param name="usuario">Nombre del administrador que inició sesión.</param>
+            <param name="servicioUsuario">Servicio de usuarios.</param>
+            <param name="servicioLibro">Servicio de libros.</param>
+            <param name="servicioPrestamo">Servicio de préstamos.</param>
+            <param name="servicioNotificacion">Servicio de avisos de vencimiento.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.OnLoad(System.EventArgs)">
+            <summary>
+            Al mostrarse la ventana, abre la pantalla de inicio.
+            </summary>
+            <param name="e">Datos del evento.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.OnShown(System.EventArgs)">
+            <summary>
+            Cuando la ventana ya está a la vista, arranca el Timer y envía los avisos pendientes.
+            </summary>
+            <param name="e">Datos del evento.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.AbrirPantalla(System.Windows.Forms.Button)">
+            <summary>
+            Abre la pantalla asociada a un botón del menú dentro del panel de contenido.
+            </summary>
+            <param name="boton">Botón del menú que se presionó.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormPrincipal.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormPrincipal.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormReporteVencimientos">
+            <summary>
+            Reporte de préstamos que vencen en los próximos 7 días.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormReporteVencimientos.calendario">
+            <summary>Para mostrar cuántos días hábiles faltan para cada vencimiento.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormReporteVencimientos.#ctor(Biblioteca.Servicios.ServicioPrestamo)">
+            <summary>
+            Crea la pantalla del reporte y carga los préstamos próximos a vencer.
+            </summary>
+            <param name="servicioPrestamo">Servicio de préstamos.</param>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormReporteVencimientos.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormReporteVencimientos.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormReporteVencimientos.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="T:Biblioteca.UI.Formularios.FormUsuarios">
+            <summary>
+            Usuarios. A la izquierda está la lista; a la derecha, la ficha del usuario elegido, con sus datos, su
+            puntaje y los libros que tiene prestados. Los usuarios nuevos se registran con <see cref="T:Biblioteca.UI.Formularios.FormNuevoUsuario"/>.
+            </summary>
+            <remarks>
+            La lista muestra los usuarios simples, que es lo que devuelve <see cref="M:Biblioteca.Servicios.ServicioUsuario.BuscarNombreApellido(System.String)"/>.
+            Los datos de un usuario ya registrado se muestran pero no se modifican: no hay un método para eso.
+            </remarks>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormUsuarios.usuario">
+            <summary>Usuario elegido, o null si la lista está vacía.</summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormUsuarios.llenando">
+            <summary>Evita que, mientras se llena la lista, el cambio de selección cambie el usuario elegido.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.#ctor(Biblioteca.Servicios.ServicioUsuario,Biblioteca.Servicios.ServicioPrestamo)">
+            <summary>
+            Crea la pantalla con todos los usuarios simples y el primero elegido.
+            </summary>
+            <param name="servicioUsuario">Servicio de usuarios.</param>
+            <param name="servicioPrestamo">Servicio de préstamos: da el máximo de días y los préstamos de la ficha.</param>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.CargarUsuarios">
+            <summary>
+            Llena la lista con los usuarios que coinciden con la búsqueda y muestra el elegido. Si el que estaba
+            elegido no está en la lista, pasa a ser el primero.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.MostrarUsuario">
+            <summary>
+            Muestra la ficha del usuario elegido: sus datos, su puntaje, hasta cuántos días hábiles puede llevarse
+            un libro y los libros que tiene prestados, con los vencidos en rojo.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.btnNuevo_Click(System.Object,System.EventArgs)">
+            <summary>
+            Abre la ventana para registrar un usuario. Un usuario simple nuevo queda elegido en la lista; un
+            administrador no, porque la lista no los muestra.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.btnBaja_Click(System.Object,System.EventArgs)">
+            <summary>
+            Da de baja al usuario elegido, después de confirmarlo, o lo reactiva si ya estaba de baja.
+            </summary>
+        </member>
+        <member name="F:Biblioteca.UI.Formularios.FormUsuarios.components">
+            <summary>Variable del diseñador </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.Dispose(System.Boolean)">
+            <summary>Limpia los recursos que se estén usando.</summary>
+        </member>
+        <member name="M:Biblioteca.UI.Formularios.FormUsuarios.InitializeComponent">
+            <summary>
+            Método necesario para admitir el Diseñador. No se puede modificar
+            el contenido de este método con el editor de código.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Program.Main">
+            <summary>
+             Prepara la base de datos, arma los servicios, muestra
+            el login y, si es correcto, abre la ventana principal.
+            </summary>
+        </member>
+        <member name="M:Biblioteca.UI.Program.PrepararBaseDeDatos">
+            <summary>
+            Lee la cadena de conexión, crea la base de datos si no existe y le aplica las migraciones
+            pendientes. Si algo falla, avisa al usuario.
+            </summary>
+        </member>
+    </members>
+</doc>
