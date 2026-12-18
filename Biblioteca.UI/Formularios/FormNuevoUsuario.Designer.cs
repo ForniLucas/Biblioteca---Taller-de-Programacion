@@ -28,6 +28,7 @@
             this.lblTitulo = new System.Windows.Forms.Label();
             this.rbLector = new System.Windows.Forms.RadioButton();
             this.rbAdministrador = new System.Windows.Forms.RadioButton();
+            this.lblAviso = new System.Windows.Forms.Label();
             this.lblNombre = new System.Windows.Forms.Label();
             this.txtNombre = new System.Windows.Forms.TextBox();
             this.lblApellido = new System.Windows.Forms.Label();
@@ -56,6 +57,7 @@
             this.pnlFondo.Controls.Add(this.lblTitulo);
             this.pnlFondo.Controls.Add(this.rbLector);
             this.pnlFondo.Controls.Add(this.rbAdministrador);
+            this.pnlFondo.Controls.Add(this.lblAviso);
             this.pnlFondo.Controls.Add(this.lblNombre);
             this.pnlFondo.Controls.Add(this.txtNombre);
             this.pnlFondo.Controls.Add(this.lblApellido);
@@ -111,6 +113,18 @@
             this.rbAdministrador.Text = "Administrador";
             this.rbAdministrador.UseVisualStyleBackColor = true;
             this.rbAdministrador.CheckedChanged += new System.EventHandler(this.Tipo_CheckedChanged);
+            // 
+            // lblAviso
+            // 
+            this.lblAviso.AutoSize = true;
+            this.lblAviso.BackColor = System.Drawing.Color.Transparent;
+            this.lblAviso.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblAviso.ForeColor = System.Drawing.Color.FromArgb(89, 89, 89);
+            this.lblAviso.Location = new System.Drawing.Point(22, 68);
+            this.lblAviso.MaximumSize = new System.Drawing.Size(544, 0);
+            this.lblAviso.Name = "lblAviso";
+            this.lblAviso.Text = "Todavía no hay ningún administrador. Registrá el tuyo para poder iniciar sesión.";
+            this.lblAviso.Visible = false;
             // 
             // lblNombre
             // 
@@ -352,6 +366,7 @@
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.RadioButton rbLector;
         private System.Windows.Forms.RadioButton rbAdministrador;
+        private System.Windows.Forms.Label lblAviso;
         private System.Windows.Forms.Label lblNombre;
         private System.Windows.Forms.TextBox txtNombre;
         private System.Windows.Forms.Label lblApellido;

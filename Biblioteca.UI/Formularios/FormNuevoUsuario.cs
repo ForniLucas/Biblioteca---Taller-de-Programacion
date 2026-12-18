@@ -14,6 +14,8 @@ namespace Biblioteca.UI.Formularios
     /// Se abre encima de <see cref="FormUsuarios"/> con <c>ShowDialog</c>. Devuelve <c>DialogResult.OK</c> si se
     /// registró el usuario, que queda en <see cref="Registrado"/>. Los errores se muestran dentro de la ventana,
     /// como en el inicio de sesión. "Cancelar" y Esc la cierran sin registrar nada.
+    /// También se abre al arrancar la aplicación, con <see cref="ParaPrimerAdministrador"/>, cuando todavía no hay
+    /// ningún administrador.
     /// </remarks>
     public partial class FormNuevoUsuario : Form
     {
@@ -34,6 +36,28 @@ namespace Biblioteca.UI.Formularios
 
         /// <summary>El usuario registrado, o null si se canceló.</summary>
         public Usuario Registrado { get; private set; }
+
+        /// <summary>
+        /// Crea la ventana para registrar el primer administrador, cuando todavía no hay ninguno: sin la opción de
+        /// lector, con un aviso arriba, y "Salir" en lugar de "Cancelar", porque sin administrador no se puede entrar.
+        /// </summary>
+        /// <param name="servicioUsuario">Servicio de usuarios.</param>
+        /// <returns>La ventana lista para mostrar con <c>ShowDialog</c>.</returns>
+        public static FormNuevoUsuario ParaPrimerAdministrador(ServicioUsuario servicioUsuario)
+        {
+            FormNuevoUsuario ventana = new FormNuevoUsuario(servicioUsuario);
+            ventana.rbAdministrador.Checked = true;
+            ventana.rbLector.Visible = false;
+            ventana.rbAdministrador.Visible = false;
+            ventana.lblAviso.Visible = true;
+            ventana.lblTitulo.Text = "Primer administrador";
+            ventana.Text = "Primer administrador";
+            ventana.btnCancelar.Text = "Salir";
+            // Se abre antes que cualquier otra ventana: se centra en la pantalla y aparece en la barra de tareas.
+            ventana.StartPosition = FormStartPosition.CenterScreen;
+            ventana.ShowInTaskbar = true;
+            return ventana;
+        }
 
         private void Tipo_CheckedChanged(object sender, EventArgs e)
         {
