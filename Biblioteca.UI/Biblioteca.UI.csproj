@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET Framework 4.8. Para usar .NET 8 cambiá esta línea por net8.0-windows -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>Biblioteca.UI</RootNamespace>
+    <AssemblyName>Biblioteca</AssemblyName>
+    <ApplicationIcon>Recursos\biblioteca.ico</ApplicationIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Las imágenes de los búhos se embeben en el ejecutable y se leen con Estilo/Imagenes.cs -->
+    <EmbeddedResource Include="Recursos\*.png" LogicalName="Biblioteca.UI.Recursos.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La conexión a la base se lee de conexion.config, que se copia junto al ejecutable -->
+    <None Update="conexion.config" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="conexion.ejemplo.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Biblioteca.Datos.EntityFramework\Biblioteca.Datos.EntityFramework.csproj" />
+    <ProjectReference Include="..\Biblioteca.Servicios\Biblioteca.Servicios.csproj" />
+  </ItemGroup>
+
+</Project>
