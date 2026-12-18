@@ -57,6 +57,11 @@ namespace Biblioteca.Servicios
                 throw new EntidadNoEncontradaException("No existe el ejemplar " + ejemplarId + ".");
             }
 
+            if (dias <= 0)
+            {
+                throw new PrestamoException("La duración del préstamo tiene que ser de al menos un día hábil.");
+            }
+
             int maximo = reglaPuntaje.CalcularCantidadDias(lector.Puntaje);
             if (dias > maximo)
             {

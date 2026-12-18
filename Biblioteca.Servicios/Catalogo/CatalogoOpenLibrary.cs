@@ -4,6 +4,7 @@ using System.Net;
 using System.Text;
 using Biblioteca.Dominio;
 using Newtonsoft.Json.Linq;
+using Serilog;
 
 namespace Biblioteca.Servicios
 {
@@ -66,6 +67,7 @@ namespace Biblioteca.Servicios
             }
             catch (WebException ex)
             {
+                Log.Error(ex, "No se pudo consultar Open Library: {Url}", url);
                 throw new CatalogoNoDisponibleException("No se pudo consultar Open Library. Revisá la conexión a internet.", ex);
             }
 
@@ -89,7 +91,7 @@ namespace Biblioteca.Servicios
                 Anio = (int?)resultado["first_publish_year"],
                 Isbn = (string)resultado["isbn"]?.First,
                 Editorial = (string)resultado["publisher"]?.First,
-                Portada = portada == null ? null : "https://covers.openlibrary.org/b/id/" + portada + "-M.jpg"
+                Portada = portada == null ? null : "https://covers.openlibrary.org/b/id/" + portada + "-L.jpg"
             };
         }
     }

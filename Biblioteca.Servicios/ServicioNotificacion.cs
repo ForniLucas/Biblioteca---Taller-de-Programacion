@@ -1,6 +1,7 @@
 using System;
 using Biblioteca.Datos;
 using Biblioteca.Dominio;
+using Serilog;
 
 namespace Biblioteca.Servicios
 {
@@ -56,7 +57,7 @@ namespace Biblioteca.Servicios
         }
 
         /// <summary>
-        /// Trae el registro de todos los avisos, del más nuevo al más viejo.
+        /// Trae el registro de todos los avisos
         /// </summary>
 
         public Aviso[] ObtenerRegistro()
@@ -65,7 +66,7 @@ namespace Biblioteca.Servicios
         }
 
         /// <summary>
-        /// Envía el aviso de un préstamo y lo deja registrado como enviado o con error.
+        /// Envía el aviso de un préstamo
         /// </summary>
         private void Enviar(Prestamo prestamo)
         {
@@ -76,10 +77,12 @@ namespace Biblioteca.Servicios
             {
                 notificacion.Enviar(aviso, mensaje);
                 aviso.Resultado = ResultadoEnvio.Enviada;
+                Log.Information("Aviso enviado: préstamo {PrestamoId}", prestamo.Id);
             }
-            catch (NotificacionException)
+            catch (NotificacionException ex)
             {
                 aviso.Resultado = ResultadoEnvio.ConError;
+                Log.Error(ex, "No se pudo enviar el aviso del préstamo {PrestamoId}", prestamo.Id);
             }
             unidadDeTrabajo.Avisos.Agregar(aviso);
         }

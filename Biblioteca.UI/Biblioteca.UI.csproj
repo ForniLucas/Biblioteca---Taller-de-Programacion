@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+ 
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>Biblioteca.UI</RootNamespace>
+    <AssemblyName>Biblioteca</AssemblyName>
+    <ApplicationIcon>Recursos\biblioteca.ico</ApplicationIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+  
+    <EmbeddedResource Include="Recursos\*.png" LogicalName="Biblioteca.UI.Recursos.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+  
+    <None Update="conexion.config" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="conexion.ejemplo.config" CopyToOutputDirectory="PreserveNewest" />
+   
+    <None Update="mail.config" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="mail.ejemplo.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+
+  <ItemGroup>
+  
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Biblioteca.Datos.EntityFramework\Biblioteca.Datos.EntityFramework.csproj" />
+    <ProjectReference Include="..\Biblioteca.Servicios\Biblioteca.Servicios.csproj" />
+  </ItemGroup>
+
+</Project>
