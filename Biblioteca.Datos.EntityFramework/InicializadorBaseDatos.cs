@@ -1,14 +1,12 @@
 using System;
-using System.Linq;
-using Biblioteca.Dominio;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
 namespace Biblioteca.Datos.EntityFramework
 {
     /// <summary>
-    /// base de datos lista para usar, la crea si no existe, le aplica las migraciones
-    /// pendientes y, si no hay ningún administrador, crea el inicial.
+    /// base de datos lista para usar, la crea si no existe y le aplica las migraciones
+    /// pendientes
     /// </summary>
     public class InicializadorBaseDatos
     {
@@ -28,8 +26,7 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <summary>
-        /// Aplica las migraciones que falten (si la base no existe, primero la crea) y crea el
-        /// administrador inicial si todavía no hay ninguno.
+        /// Aplica las migraciones que falten (si la base no existe, primero la crea).
         /// Si ya está todo al día, no hace nada.
         /// </summary>
         
@@ -38,24 +35,7 @@ namespace Biblioteca.Datos.EntityFramework
             using (ContextoBiblioteca contexto = ContextoBiblioteca.CrearParaPostgreSql(cadenaConexion))
             {
                 contexto.Database.Migrate();
-                CrearAdministradorInicial(contexto);
             }
-        }
-
-        /// <summary>
-        ///  crea admin la primera vez.
-        /// </summary>
-        private static void CrearAdministradorInicial(ContextoBiblioteca contexto)
-        {
-            if (contexto.Usuarios.OfType<Administrador>().Any())
-            {
-                return;
-            }
-
-            contexto.Usuarios.Add(new Administrador(
-                "Administrador", "Inicial", "00000000", "admin@biblioteca.local", null,
-                "admin", "admin"));
-            contexto.SaveChanges();
         }
     }
 }
