@@ -1,6 +1,6 @@
 using System;
 using System.Configuration;
-using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Biblioteca.Datos.EntityFramework;
@@ -8,6 +8,7 @@ using Biblioteca.Dominio;
 using Biblioteca.Servicios;
 using Biblioteca.UI.Estilo;
 using Biblioteca.UI.Formularios;
+using Serilog;
 
 namespace Biblioteca.UI
 {
@@ -24,12 +25,18 @@ namespace Biblioteca.UI
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            
-            // TODO: registrar también el error en el archivo de log (Serilog).
+
+            Log.Logger = new LoggerConfiguration()
+                .WriteTo.File(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs", "biblioteca-.log"),
+                    rollingInterval: RollingInterval.Day,
+                    outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level:u3}] {Message:lj}{NewLine}{Exception}")
+                .CreateLogger();
+            Log.Information("Se inició la aplicación");
+
             Application.ThreadException += (sender, e) =>
             {
                
-                Trace.TraceError(e.Exception.ToString());
+                Log.Error(e.Exception, "Error inesperado");
                 FormMensaje.Error("Algo salió mal", "Ocurrió un error inesperado. Probá de nuevo; si sigue pasando, "
                     + "reiniciá la aplicación.", Imagenes.Preocupado);
             };
@@ -92,6 +99,7 @@ namespace Biblioteca.UI
                 ConnectionStringSettings conexion = ConfigurationManager.ConnectionStrings["Biblioteca"];
                 if (conexion == null)
                 {
+                    Log.Error("Falta la conexión \"Biblioteca\" en conexion.config");
                     MostrarErrorDeInicio("Falta la conexión \"Biblioteca\" en conexion.config.");
                     return null;
                 }
@@ -101,13 +109,14 @@ namespace Biblioteca.UI
             }
             catch (ConfigurationErrorsException ex)
             {
+                Log.Error(ex, "No se pudo leer conexion.config");
                 MostrarErrorDeInicio("No se pudo leer conexion.config. Copiá conexion.ejemplo.config como "
                     + "conexion.config, junto al ejecutable, y completá la contraseña.\n\nDetalle: " + ex.Message);
                 return null;
             }
             catch (Exception ex)
             {
-                
+                Log.Error(ex, "No se pudo preparar la base de datos");
                 MostrarErrorDeInicio("No se pudo preparar la base de datos. Revisá que PostgreSQL esté "
                     + "iniciado y que los datos de conexion.config sean correctos.\n\nDetalle: " + ex.Message);
                 return null;
