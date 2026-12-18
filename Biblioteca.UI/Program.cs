@@ -51,9 +51,8 @@ namespace Biblioteca.UI
             ServicioUsuario servicioUsuario = new ServicioUsuario(unidadDeTrabajo);
             ServicioLibro servicioLibro = new ServicioLibro(unidadDeTrabajo, new CatalogoOpenLibrary());
             ServicioPrestamo servicioPrestamo = new ServicioPrestamo(unidadDeTrabajo, evaluador, new ReglaPuntaje(), calendario);
-            // Por ahora los avisos se escriben en archivos de texto. Para mandarlos por mail,
-            // se cambia NotificacionBotella por NotificacionMail y se completa la cuenta en la configuración.
-            ServicioNotificacion servicioNotificacion = new ServicioNotificacion(unidadDeTrabajo, new NotificacionBotella(), calendario);
+           
+            ServicioNotificacion servicioNotificacion = new ServicioNotificacion(unidadDeTrabajo, new NotificacionMail(), calendario);
 
             if (!unidadDeTrabajo.Usuarios.ObtenerTodos().OfType<Administrador>().Any())
             {

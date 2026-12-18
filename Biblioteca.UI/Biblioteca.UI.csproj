@@ -21,6 +21,9 @@
     <!-- La conexión a la base se lee de conexion.config, que se copia junto al ejecutable -->
     <None Update="conexion.config" CopyToOutputDirectory="PreserveNewest" />
     <None Update="conexion.ejemplo.config" CopyToOutputDirectory="PreserveNewest" />
+    <!-- La cuenta de mail de los avisos se lee de mail.config, que también se copia junto al ejecutable -->
+    <None Update="mail.config" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="mail.ejemplo.config" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
