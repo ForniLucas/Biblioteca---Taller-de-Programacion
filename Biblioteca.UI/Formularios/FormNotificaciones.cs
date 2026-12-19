@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Biblioteca.Dominio;
 using Biblioteca.Servicios;
@@ -31,17 +33,17 @@ namespace Biblioteca.UI.Formularios
         /// Llena la grilla con el registro de avisos, filtrado según el combo (todas, enviadas o con error).
         /// Cada fila guarda su aviso en <c>Tag</c>.
         /// </summary>
-        private void CargarRegistro()
+        public void CargarRegistro()
         {
-            Aviso[] registro = servicioNotificacion.ObtenerRegistro();
-            lblUltimoEnvio.Text = "Último envío: " + (registro.Length > 0 ? registro[0].FechaHora.ToString("dd/MM/yyyy HH:mm") : "-");
+            List<Aviso> registro = servicioNotificacion.ObtenerRegistro();
+            lblUltimoEnvio.Text = "Último envío: " + (registro.Count > 0 ? registro[0].FechaHora.ToString("dd/MM/yyyy HH:mm") : "-");
 
             // Opciones del combo: 0 = todas, 1 = enviadas, 2 = con error.
-            Aviso[] avisos = registro
+            List<Aviso> avisos = registro
                 .Where(a => cboEstado.SelectedIndex == 0
                     || (cboEstado.SelectedIndex == 1 && a.Resultado == ResultadoEnvio.Enviada)
                     || (cboEstado.SelectedIndex == 2 && a.Resultado == ResultadoEnvio.ConError))
-                .ToArray();
+                .ToList();
 
             dgvNotificaciones.Rows.Clear();
             foreach (Aviso aviso in avisos)
@@ -65,21 +67,15 @@ namespace Biblioteca.UI.Formularios
         /// <summary>
         /// Envía todos los avisos pendientes (<see cref="ServicioNotificacion.EnviarPendientes"/>) y dice cuántos se registraron.
         /// </summary>
-        private void btnEnviarPendientes_Click(object sender, EventArgs e)
+        private async void btnEnviarPendientes_Click(object sender, EventArgs e)
         {
-            int antes = servicioNotificacion.ObtenerRegistro().Length;
-            Cursor = Cursors.WaitCursor;
-            try
+            int antes = servicioNotificacion.ObtenerRegistro().Count;
+            if (!await EsperarEnvio(servicioNotificacion.EnviarPendientes()))
             {
-                servicioNotificacion.EnviarPendientes();
+                return;
             }
-            finally
-            {
-                Cursor = Cursors.Default;
-            }
-            Aviso[] registro = servicioNotificacion.ObtenerRegistro();
-            int nuevos = registro.Length - antes;
-            CargarRegistro();
+            List<Aviso> registro = servicioNotificacion.ObtenerRegistro();
+            int nuevos = registro.Count - antes;
             if (nuevos == 0)
             {
                 FormMensaje.Informar("Todo al día", "No había avisos pendientes.", Imagenes.Tranquilo);
@@ -100,6 +96,37 @@ namespace Biblioteca.UI.Formularios
             }
         }
 
+        /// <summary>
+        /// Espera un envío con los botones apagados, para que no se pida otro encima, y actualiza la lista.
+        /// </summary>
+        /// <param name="envio">Envío que se espera.</param>
+        /// <returns>false si mientras tanto se pasó a otra pantalla o se está cerrando la aplicación.</returns>
+        private async Task<bool> EsperarEnvio(Task envio)
+        {
+            Cursor = Cursors.WaitCursor;
+            btnEnviarPendientes.Enabled = false;
+            btnEnviarSeleccionado.Enabled = false;
+            dgvNotificaciones.Enabled = false;
+            try
+            {
+                await envio;
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+                btnEnviarPendientes.Enabled = true;
+                dgvNotificaciones.Enabled = true;
+            }
+
+            // Para cerrarse, la ventana principal apaga la pantalla: ahí tampoco hay que mostrar el resultado.
+            if (IsDisposed || !Enabled)
+            {
+                return false;
+            }
+            CargarRegistro();
+            return true;
+        }
+
         private void dgvNotificaciones_SelectionChanged(object sender, EventArgs e)
         {
             btnEnviarSeleccionado.Enabled = dgvNotificaciones.SelectedRows.Count > 0 && dgvNotificaciones.SelectedRows[0].Tag != null;
@@ -109,10 +136,16 @@ namespace Biblioteca.UI.Formularios
         /// Vuelve a enviar el aviso del préstamo elegido (<see cref="ServicioNotificacion.EnviarPendiente"/>),
         /// por ejemplo uno que salió con error.
         /// </summary>
-        private void btnEnviarSeleccionado_Click(object sender, EventArgs e)
+        private async void btnEnviarSeleccionado_Click(object sender, EventArgs e)
         {
             Prestamo prestamo = ((Aviso)dgvNotificaciones.SelectedRows[0].Tag).Prestamo;
             string lector = prestamo.Usuario.Nombre + " " + prestamo.Usuario.Apellido;
+
+            // Al iniciar sesión se envían los pendientes, y este puede ser uno de ellos: primero se espera a que terminen.
+            if (!servicioNotificacion.Envio.IsCompleted && !await EsperarEnvio(servicioNotificacion.Envio))
+            {
+                return;
+            }
 
             // Si ya hubo un envío correcto, se pregunta antes para no mandar el mismo aviso dos veces por error.
             Aviso enviado = servicioNotificacion.ObtenerRegistro()
@@ -124,8 +157,10 @@ namespace Biblioteca.UI.Formularios
                 return;
             }
 
-            servicioNotificacion.EnviarPendiente(prestamo.Id);
-            CargarRegistro();
+            if (!await EsperarEnvio(servicioNotificacion.EnviarPendiente(prestamo.Id)))
+            {
+                return;
+            }
 
             Aviso ultimo = servicioNotificacion.ObtenerRegistro().First(a => a.Prestamo.Id == prestamo.Id);
             if (ultimo.Resultado == ResultadoEnvio.Enviada)
