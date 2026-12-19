@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Biblioteca.Dominio;
 
 namespace Biblioteca.Datos
@@ -17,6 +18,6 @@ namespace Biblioteca.Datos
         /// Busca libros por título o autor.
         /// </summary>
 
-        Libro[] Buscar(string texto);
+        List<Libro> Buscar(string texto);
     }
 }
