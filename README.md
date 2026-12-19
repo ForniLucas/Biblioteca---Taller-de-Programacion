@@ -1,3 +1,9 @@
+# Biblioteca
+
+Sistema de gestión de biblioteca.
+
+<img src="imagenes/login.png" alt="Inicio de sesión" width="48%"> <img src="imagenes/libros.png" alt="Pantalla de libros" width="49%">
+
 # Guía de instalación y uso
 
 ## Instalación
@@ -59,3 +65,9 @@ Un préstamo dura 5 días hábiles, más 1 por cada 5 puntos, hasta 15. Devolver
 ## Pruebas
 
 Las pruebas unitarias están en `Biblioteca.PruebasUnitarias` (xUnit). Se ejecutan desde el Explorador de pruebas de Visual Studio.
+
+## Diagrama de clases
+
+Al hacer clic se abre en tamaño completo.
+
+[![Diagrama de clases](Diagrama%20de%20clases.svg)](Diagrama%20de%20clases.svg?raw=true)
