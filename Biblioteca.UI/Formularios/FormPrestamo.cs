@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
@@ -29,7 +30,7 @@ namespace Biblioteca.UI.Formularios
         private Simple lector;
 
         /// <summary>Ejemplares disponibles del libro elegido, en el mismo orden que <c>cboEjemplar</c>.</summary>
-        private Ejemplar[] ejemplares = new Ejemplar[0];
+        private List<Ejemplar> ejemplares = new List<Ejemplar>();
 
         /// <summary>
         /// Evita que, mientras se llena una grilla, el cambio de selección cambie lo elegido en la ficha.
@@ -87,9 +88,9 @@ namespace Biblioteca.UI.Formularios
             {
                 Libro libro = grupo.First().Libro;
                 int fila = dgvLibros.Rows.Add(libro.Titulo, libro.Autor, grupo.Count());
-                dgvLibros.Rows[fila].Tag = grupo.OrderBy(e => e.Id).ToArray();
+                dgvLibros.Rows[fila].Tag = grupo.OrderBy(e => e.Id).ToList();
             }
-            MarcarElegido(dgvLibros, fila => ejemplares.Length > 0 && ((Ejemplar[])fila.Tag)[0].Libro.Id == ejemplares[0].Libro.Id);
+            MarcarElegido(dgvLibros, fila => ejemplares.Count > 0 && ((List<Ejemplar>)fila.Tag)[0].Libro.Id == ejemplares[0].Libro.Id);
             llenando = false;
         }
 
@@ -132,7 +133,7 @@ namespace Biblioteca.UI.Formularios
             {
                 return;
             }
-            ejemplares = (Ejemplar[])dgvLibros.SelectedRows[0].Tag;
+            ejemplares = (List<Ejemplar>)dgvLibros.SelectedRows[0].Tag;
             MostrarLibro();
         }
 
@@ -142,7 +143,7 @@ namespace Biblioteca.UI.Formularios
         /// </summary>
         private void MostrarLector()
         {
-            foreach (Control renglon in flpPrestamos.Controls.Cast<Control>().ToArray())
+            foreach (Control renglon in flpPrestamos.Controls.Cast<Control>().ToList())
             {
                 renglon.Dispose();
             }
@@ -163,17 +164,17 @@ namespace Biblioteca.UI.Formularios
                 nudDias.Maximum = maximo;
 
                 // ObtenerActivos busca por nombre, apellido o título: se filtra por el id para quedarse con los suyos.
-                Prestamo[] suyos = servicioPrestamo.ObtenerActivos(lector.Apellido)
+                List<Prestamo> suyos = servicioPrestamo.ObtenerActivos(lector.Apellido)
                     .Where(p => p.Usuario.Id == lector.Id)
                     .OrderBy(p => p.FechaVencimiento)
-                    .ToArray();
+                    .ToList();
                 foreach (Prestamo prestamo in suyos)
                 {
                     bool vencido = prestamo.EstaVencido(DateTime.Today);
                     AgregarRenglon("\"" + prestamo.Ejemplar.Libro.Titulo + "\" " + (vencido ? "venció el " : "vence el ")
                         + prestamo.FechaVencimiento.ToString("dd/MM/yyyy"), vencido);
                 }
-                if (suyos.Length == 0)
+                if (suyos.Count == 0)
                 {
                     AgregarRenglon("No tiene libros prestados.", false);
                 }
@@ -206,7 +207,7 @@ namespace Biblioteca.UI.Formularios
             {
                 cboEjemplar.Items.Add(ejemplar.Id);
             }
-            if (ejemplares.Length == 0)
+            if (ejemplares.Count == 0)
             {
                 lblLibro.Text = "";
                 lblAutor.Text = "";
@@ -217,8 +218,8 @@ namespace Biblioteca.UI.Formularios
                 lblAutor.Text = ejemplares[0].Libro.Autor;
                 cboEjemplar.SelectedIndex = 0;
             }
-            lblEjemplar.Visible = ejemplares.Length > 0;
-            cboEjemplar.Visible = ejemplares.Length > 0;
+            lblEjemplar.Visible = ejemplares.Count > 0;
+            cboEjemplar.Visible = ejemplares.Count > 0;
             ActualizarVencimiento();
         }
 
@@ -233,7 +234,7 @@ namespace Biblioteca.UI.Formularios
         private void ActualizarVencimiento()
         {
             lblVence.Text = calendario.DiasHabiles(DateTime.Today, (int)nudDias.Value).ToString("dddd dd/MM/yyyy", espaniol);
-            btnPrestar.Enabled = lector != null && ejemplares.Length > 0;
+            btnPrestar.Enabled = lector != null && ejemplares.Count > 0;
         }
 
         /// <summary>
@@ -256,7 +257,7 @@ namespace Biblioteca.UI.Formularios
                 + ejemplar.Libro.Titulo + "\". Vence el " + lblVence.Text + ".");
 
             // El lector queda elegido, por si se lleva otro libro; la ficha ya muestra el préstamo nuevo.
-            ejemplares = new Ejemplar[0];
+            ejemplares = new List<Ejemplar>();
             CargarLibros();
             MostrarLibro();
             MostrarLector();

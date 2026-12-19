@@ -2,6 +2,7 @@ using System;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Windows.Forms;
 using Biblioteca.Datos.EntityFramework;
 using Biblioteca.Dominio;
@@ -24,6 +25,9 @@ namespace Biblioteca.UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            // .NET Framework deja solo 2 conexiones a la vez por servidor: al recorrer los libros, las portadas hacían cola.
+            ServicePointManager.DefaultConnectionLimit = 10;
 
 
             Log.Logger = new LoggerConfiguration()

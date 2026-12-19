@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Biblioteca.Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -38,13 +39,13 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Prestamo[] ObtenerTodos()
+        public List<Prestamo> ObtenerTodos()
         {
             return contexto.Set<Prestamo>()
                 .Include(p => p.Usuario)
                 .Include(p => p.Ejemplar).ThenInclude(e => e.Libro)
                 .OrderByDescending(p => p.FechaInicio)
-                .ToArray();
+                .ToList();
         }
 
         /// <inheritdoc/>
@@ -60,7 +61,7 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Prestamo[] ObtenerActivos(string texto)
+        public List<Prestamo> ObtenerActivos(string texto)
         {
             string buscado = (texto ?? "").Trim().ToLower();
             return Activos
@@ -68,32 +69,32 @@ namespace Biblioteca.Datos.EntityFramework
                     || p.Usuario.Apellido.ToLower().Contains(buscado)
                     || p.Ejemplar.Libro.Titulo.ToLower().Contains(buscado))
                 .OrderBy(p => p.FechaVencimiento)
-                .ToArray();
+                .ToList();
         }
 
         /// <inheritdoc/>
-        public Prestamo[] ObtenerActivosDe(int lectorId)
+        public List<Prestamo> ObtenerActivosDe(int lectorId)
         {
-            return Activos.Where(p => p.Usuario.Id == lectorId).ToArray();
+            return Activos.Where(p => p.Usuario.Id == lectorId).ToList();
         }
 
         /// <inheritdoc/>
-        public Prestamo[] ObtenerQueVencenEntre(DateTime desde, DateTime hasta)
+        public List<Prestamo> ObtenerQueVencenEntre(DateTime desde, DateTime hasta)
         {
             return Activos
                 .Where(p => p.FechaVencimiento >= desde.Date && p.FechaVencimiento <= hasta.Date)
                 .OrderBy(p => p.FechaVencimiento)
-                .ToArray();
+                .ToList();
         }
 
         /// <inheritdoc/>
-        public Prestamo[] ObtenerPendientesDeAviso(DateTime fechaLimite)
+        public List<Prestamo> ObtenerPendientesDeAviso(DateTime fechaLimite)
         {
             return Activos
                 .Where(p => p.FechaVencimiento <= fechaLimite.Date)
                 .Where(p => !contexto.Set<Aviso>().Any(a => a.Prestamo.Id == p.Id && a.Resultado == ResultadoEnvio.Enviada))
                 .OrderBy(p => p.FechaVencimiento)
-                .ToArray();
+                .ToList();
         }
     }
 }

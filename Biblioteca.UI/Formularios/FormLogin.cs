@@ -25,6 +25,8 @@ namespace Biblioteca.UI.Formularios
             InitializeComponent();
             this.servicioUsuario = servicioUsuario;
             picBuho.Image = Imagenes.Cargar(Imagenes.Login);
+            // El mismo búho que el ejecutable (ApplicationIcon del .csproj), en la barra de título y la de tareas.
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)

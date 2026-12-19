@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Biblioteca.Dominio;
 using Xunit;
 
@@ -23,7 +24,7 @@ namespace Biblioteca.PruebasUnitarias
                 Ejemplar = NuevoEjemplar(),
                 Usuario = usuario,
                 Fecha = hoy,
-                PrestamosActivos = new[] { PrestamoAlDia(), PrestamoAlDia() }
+                PrestamosActivos = new List<Prestamo> { PrestamoAlDia(), PrestamoAlDia() }
             };
         }
 
@@ -50,14 +51,14 @@ namespace Biblioteca.PruebasUnitarias
         [Fact]
         public void NoSiTieneUnPrestamoVencido()
         {
-            solicitud.PrestamosActivos = new[] { PrestamoAlDia(), PrestamoVencido() };
+            solicitud.PrestamosActivos = new List<Prestamo> { PrestamoAlDia(), PrestamoVencido() };
             Assert.False(evaluador.Evaluar(solicitud));
         }
 
         [Fact]
         public void NoSiYaTieneTresPrestamos()
         {
-            solicitud.PrestamosActivos = new[] { PrestamoAlDia(), PrestamoAlDia(), PrestamoAlDia() };
+            solicitud.PrestamosActivos = new List<Prestamo> { PrestamoAlDia(), PrestamoAlDia(), PrestamoAlDia() };
             Assert.False(evaluador.Evaluar(solicitud));
         }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Biblioteca.Datos;
 using Biblioteca.Dominio;
 
@@ -76,7 +77,7 @@ namespace Biblioteca.Servicios
         /// Busca usuarios simples por nombre o apellido.
         /// </summary>
      
-        public Simple[] BuscarNombreApellido(string texto)
+        public List<Simple> BuscarNombreApellido(string texto)
         {
             return unidadDeTrabajo.Usuarios.BuscarUsuario(texto);
         }

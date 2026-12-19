@@ -56,6 +56,7 @@ namespace Biblioteca.UI.Formularios
             // Se abre antes que cualquier otra ventana: se centra en la pantalla y aparece en la barra de tareas.
             ventana.StartPosition = FormStartPosition.CenterScreen;
             ventana.ShowInTaskbar = true;
+            ventana.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             return ventana;
         }
 

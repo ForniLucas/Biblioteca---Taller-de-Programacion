@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,8 +22,8 @@ namespace Biblioteca.UI.Formularios
     {
         private readonly ServicioLibro servicioLibro;
 
-        /// <summary>Libros de la biblioteca; sirven para saber si un resultado ya está importado.</summary>
-        private Libro[] enBiblioteca = new Libro[0];
+        /// <summary>Ids de catálogo de los libros de la biblioteca; sirven para saber si un resultado ya está importado.</summary>
+        private HashSet<string> enBiblioteca = new HashSet<string>();
 
         /// <summary>Resultado elegido, o null si todavía no hay ninguno.</summary>
         private LibroCatalogo elegido;
@@ -69,7 +70,7 @@ namespace Biblioteca.UI.Formularios
         {
             int criterio = cboCriterio.SelectedIndex;
             string texto = txtBusqueda.Text.Trim();
-            LibroCatalogo[] resultados;
+            List<LibroCatalogo> resultados;
             CatalogoNoDisponibleException falla = null;
             pnlBusqueda.Enabled = false;
             Cursor = Cursors.WaitCursor;
@@ -109,7 +110,7 @@ namespace Biblioteca.UI.Formularios
             MostrarResultados(resultados, texto);
         }
 
-        private LibroCatalogo[] BuscarEnCatalogo(int criterio, string texto)
+        private List<LibroCatalogo> BuscarEnCatalogo(int criterio, string texto)
         {
             // El orden de las opciones de cboCriterio es: Título, Autor, ISBN.
             if (criterio == 1)
@@ -126,9 +127,9 @@ namespace Biblioteca.UI.Formularios
         /// <summary>
         /// Llena la lista con los resultados y elige el primero. Si no hay ninguno, la ficha lo dice.
         /// </summary>
-        private void MostrarResultados(LibroCatalogo[] resultados, string texto)
+        private void MostrarResultados(List<LibroCatalogo> resultados, string texto)
         {
-            enBiblioteca = servicioLibro.Buscar("");
+            enBiblioteca = new HashSet<string>(servicioLibro.Buscar("").Select(l => l.IdCatalogo));
             dgvResultados.Rows.Clear();
             foreach (LibroCatalogo resultado in resultados)
             {
@@ -152,7 +153,7 @@ namespace Biblioteca.UI.Formularios
 
         private bool EstaEnBiblioteca(LibroCatalogo resultado)
         {
-            return enBiblioteca.Any(l => l.IdCatalogo == resultado.IdCatalogo);
+            return enBiblioteca.Contains(resultado.IdCatalogo);
         }
 
         /// <summary>
@@ -186,13 +187,17 @@ namespace Biblioteca.UI.Formularios
             ActualizarAcciones();
             ficha.Mostrar(mostrado.Titulo, mostrado.Autor, mostrado.Editorial, mostrado.Anio, mostrado.Isbn);
 
-            // Al recorrer la lista con las flechas se espera a que pare, para no pedir todas las portadas.
-            await Task.Delay(300);
-            if (mostrado != elegido)
+            Image portada = Imagenes.CargarPortada(mostrado.IdCatalogo);
+            if (portada == null)
             {
-                return;
+                // Al recorrer la lista con las flechas se espera a que pare, para no pedir todas las portadas.
+                await Task.Delay(300);
+                if (mostrado != elegido)
+                {
+                    return;
+                }
+                portada = await Imagenes.DescargarPortada(mostrado.IdCatalogo, mostrado.Portada);
             }
-            Image portada = await Imagenes.Descargar(mostrado.Portada);
             // Si mientras llegaba se eligió otro resultado, esta portada no va.
             if (mostrado == elegido)
             {

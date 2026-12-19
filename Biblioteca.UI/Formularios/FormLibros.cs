@@ -107,13 +107,18 @@ namespace Biblioteca.UI.Formularios
             ficha.Mostrar(libro.Titulo, libro.Autor, libro.Editorial, libro.Anio, libro.Isbn);
             if (!portadas.ContainsKey(mostrado.Id))
             {
-                // Al recorrer la lista con las flechas se espera a que pare, para no pedir todas las portadas.
-                await Task.Delay(300);
-                if (mostrado != libro)
+                Image portada = Imagenes.CargarPortada(mostrado.IdCatalogo);
+                if (portada == null)
                 {
-                    return;
+                    // Al recorrer la lista con las flechas se espera a que pare, para no pedir todas las portadas.
+                    await Task.Delay(300);
+                    if (mostrado != libro)
+                    {
+                        return;
+                    }
+                    portada = await BuscarPortada(mostrado);
                 }
-                portadas[mostrado.Id] = await BuscarPortada(mostrado);
+                portadas[mostrado.Id] = portada;
             }
 
             // Si mientras llegaba se eligió otro libro, esta portada no va.
@@ -130,7 +135,7 @@ namespace Biblioteca.UI.Formularios
         /// <returns>La portada, o null si no tiene o no hay conexión.</returns>
         private async Task<Image> BuscarPortada(Libro buscado)
         {
-            LibroCatalogo[] encontrados = await Task.Run(() =>
+            List<LibroCatalogo> encontrados = await Task.Run(() =>
             {
                 // El error se atrapa dentro de la tarea. Si saliera de ella, Visual Studio se detendría con
                 // "Exception User-Unhandled", aunque el programa lo atrape después.
@@ -142,11 +147,11 @@ namespace Biblioteca.UI.Formularios
                 }
                 catch (CatalogoNoDisponibleException)
                 {
-                    return new LibroCatalogo[0];
+                    return new List<LibroCatalogo>();
                 }
             });
             LibroCatalogo datos = encontrados.FirstOrDefault(l => l.IdCatalogo == buscado.IdCatalogo);
-            return await Imagenes.Descargar(datos?.Portada);
+            return await Imagenes.DescargarPortada(buscado.IdCatalogo, datos?.Portada);
         }
 
         /// <summary>

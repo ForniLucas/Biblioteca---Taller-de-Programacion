@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Biblioteca.Dominio
 {
@@ -16,7 +17,7 @@ namespace Biblioteca.Dominio
         /// <summary>Día del pedido.</summary>
         public DateTime Fecha { get; set; }
 
-        /// <summary>Préstamos que el usuario todavía no devolvió.</summary>
-        public Prestamo[] PrestamosActivos { get; set; }
+        /// <summary>Préstamos que el usuario todavía no devolvió. Lo mejor es utilizar lista. investigar ienumerable</summary>
+        public List<Prestamo> PrestamosActivos { get; set; }
     }
 }
