@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using Biblioteca.Dominio;
 using Biblioteca.Servicios;
@@ -31,7 +32,7 @@ namespace Biblioteca.UI.Formularios
         private void CargarReporte()
         {
             dgvVencimientos.Rows.Clear();
-            Prestamo[] prestamos = servicioPrestamo.ObtenerProximosAVencer();
+            List<Prestamo> prestamos = servicioPrestamo.ObtenerProximosAVencer();
             foreach (Prestamo prestamo in prestamos)
             {
                 dgvVencimientos.Rows.Add(prestamo.Usuario.Apellido + ", " + prestamo.Usuario.Nombre, prestamo.Usuario.Email,
@@ -39,7 +40,7 @@ namespace Biblioteca.UI.Formularios
                     prestamo.FechaVencimiento.ToString("dd/MM/yyyy"), calendario.DiasHabilesEntre(DateTime.Today, prestamo.FechaVencimiento));
             }
             dgvVencimientos.ClearSelection();
-            lblTotal.Text = prestamos.Length == 1 ? "1 préstamo" : prestamos.Length + " préstamos";
+            lblTotal.Text = prestamos.Count == 1 ? "1 préstamo" : prestamos.Count + " préstamos";
         }
 
         private void btnActualizar_Click(object sender, EventArgs e)

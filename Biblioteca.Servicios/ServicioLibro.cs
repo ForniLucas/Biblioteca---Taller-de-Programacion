@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Biblioteca.Datos;
 using Biblioteca.Dominio;
@@ -26,28 +27,28 @@ namespace Biblioteca.Servicios
         /// Busca entre los libros ya registrados por título o autor.Vacío trae todos.
         /// </summary>
 
-        public Libro[] Buscar(string texto)
+        public List<Libro> Buscar(string texto)
         {
             return unidadDeTrabajo.Libros.Buscar(texto);
         }
 
         /// <summary>Busca en el catálogo online por título.</summary>
    
-        public LibroCatalogo[] BuscarEnCatalogoPorNombre(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorNombre(string texto)
         {
             return catalogo.BuscarEnCatalogoPorNombre(texto);
         }
 
         /// <summary>Busca en el catálogo online por ISBN.</summary>
     
-        public LibroCatalogo[] BuscarEnCatalogoPorISBN(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorISBN(string texto)
         {
             return catalogo.BuscarEnCatalogoPorISBN(texto);
         }
 
         /// <summary>Busca en el catálogo online por autor.</summary>
      
-        public LibroCatalogo[] BuscarEnCatalogoPorAutor(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorAutor(string texto)
         {
             return catalogo.BuscarEnCatalogoPorAutor(texto);
         }
@@ -60,7 +61,7 @@ namespace Biblioteca.Servicios
         {
             if (unidadDeTrabajo.Libros.ObtenerPorIdCatalogo(idCatalogo) != null)
             {
-                throw new LibroException("Ese libro ya está importado. Para sumar copias, usá \"Agregar ejemplares\".");
+                throw new LibroException("Ese libro ya está importado. Para sumar copias, agregale ejemplares.");
             }
 
             LibroCatalogo datos = catalogo.Obtener(idCatalogo);

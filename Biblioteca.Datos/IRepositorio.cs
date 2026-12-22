@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Biblioteca.Datos
 {
     /// <summary>
@@ -17,7 +19,7 @@ namespace Biblioteca.Datos
         /// Trae todas las entidades del tipo.
         /// </summary>
       
-        T[] ObtenerTodos();
+        List<T> ObtenerTodos();
 
         /// <summary>
         /// Agrega una entidad nueva. 

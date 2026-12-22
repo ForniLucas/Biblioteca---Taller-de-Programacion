@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Biblioteca.Dominio;
@@ -93,7 +94,7 @@ namespace Biblioteca.UI.Formularios
         /// </summary>
         private void MostrarUsuario()
         {
-            foreach (Control renglon in flpPrestamos.Controls.Cast<Control>().ToArray())
+            foreach (Control renglon in flpPrestamos.Controls.Cast<Control>().ToList())
             {
                 renglon.Dispose();
             }
@@ -120,17 +121,17 @@ namespace Biblioteca.UI.Formularios
             btnBaja.Text = usuario.Activo ? "Dar de baja" : "Reactivar";
 
             // ObtenerActivos busca por nombre, apellido o título: se filtra por el id para quedarse con los suyos.
-            Prestamo[] suyos = servicioPrestamo.ObtenerActivos(usuario.Apellido)
+            List<Prestamo> suyos = servicioPrestamo.ObtenerActivos(usuario.Apellido)
                 .Where(p => p.Usuario.Id == usuario.Id)
                 .OrderBy(p => p.FechaVencimiento)
-                .ToArray();
+                .ToList();
             foreach (Prestamo prestamo in suyos)
             {
                 bool vencido = prestamo.EstaVencido(DateTime.Today);
                 AgregarRenglon("\"" + prestamo.Ejemplar.Libro.Titulo + "\" " + (vencido ? "venció el " : "vence el ")
                     + prestamo.FechaVencimiento.ToString("dd/MM/yyyy"), vencido);
             }
-            if (suyos.Length == 0)
+            if (suyos.Count == 0)
             {
                 AgregarRenglon("No tiene libros prestados.", false);
             }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
@@ -18,21 +19,21 @@ namespace Biblioteca.Servicios
 
 
         /// <inheritdoc/>
-        public LibroCatalogo[] BuscarEnCatalogoPorNombre(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorNombre(string texto)
         {
             return Buscar("title=" + Uri.EscapeDataString(texto));
         }
 
 
         /// <inheritdoc/>
-        public LibroCatalogo[] BuscarEnCatalogoPorISBN(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorISBN(string texto)
         {
             return Buscar("isbn=" + Uri.EscapeDataString(texto));
         }
 
 
         /// <inheritdoc/>
-        public LibroCatalogo[] BuscarEnCatalogoPorAutor(string texto)
+        public List<LibroCatalogo> BuscarEnCatalogoPorAutor(string texto)
         {
             return Buscar("author=" + Uri.EscapeDataString(texto));
         }
@@ -41,8 +42,8 @@ namespace Biblioteca.Servicios
         /// <inheritdoc/>
         public LibroCatalogo Obtener(string idCatalogo)
         {
-            LibroCatalogo[] encontrados = Buscar("q=" + Uri.EscapeDataString("key:\"/works/" + idCatalogo + "\""));
-            if (encontrados.Length == 0)
+            List<LibroCatalogo> encontrados = Buscar("q=" + Uri.EscapeDataString("key:\"/works/" + idCatalogo + "\""));
+            if (encontrados.Count == 0)
             {
                 throw new EntidadNoEncontradaException("Open Library no tiene el libro " + idCatalogo + ".");
             }
@@ -53,7 +54,7 @@ namespace Biblioteca.Servicios
         /// Consulta la búsqueda de Open Library y convierte cada resultado en un <see cref="LibroCatalogo"/>.
         /// </summary>
       
-        private LibroCatalogo[] Buscar(string filtro)
+        private List<LibroCatalogo> Buscar(string filtro)
         {
             string url = APIcontext + "?" + filtro + "&fields=key,title,author_name,first_publish_year,isbn,publisher,cover_i&limit=20";
             string json;
@@ -72,7 +73,7 @@ namespace Biblioteca.Servicios
             }
 
             JArray resultados = (JArray)JObject.Parse(json)["docs"];
-            return resultados.Select(Convertir).ToArray();
+            return resultados.Select(Convertir).ToList();
         }
 
         /// <summary>

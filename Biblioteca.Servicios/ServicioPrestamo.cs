@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Biblioteca.Datos;
 using Biblioteca.Dominio;
 
@@ -30,7 +31,7 @@ namespace Biblioteca.Servicios
         /// Busca copias que se pueden prestar por título o autor.
         /// </summary>
     
-        public Ejemplar[] BuscarEjemplaresDisponibles(string texto)
+        public List<Ejemplar> BuscarEjemplaresDisponibles(string texto)
         {
             return unidadDeTrabajo.Ejemplares.BuscarDisponibles(texto);
         }
@@ -90,7 +91,7 @@ namespace Biblioteca.Servicios
         /// Busca préstamos sin devolver por usuario o por título, para elegir cuál devolver.
         /// </summary>
        
-        public Prestamo[] ObtenerActivos(string texto)
+        public List<Prestamo> ObtenerActivos(string texto)
         {
             return unidadDeTrabajo.Prestamos.ObtenerActivos(texto);
         }
@@ -120,7 +121,7 @@ namespace Biblioteca.Servicios
         /// préstamos sin devolver que vencen en los próximos 7 días, hoy incluido.
         /// </summary>
 
-        public Prestamo[] ObtenerProximosAVencer()
+        public List<Prestamo> ObtenerProximosAVencer()
         {
             DateTime hoy = DateTime.Today;
             return unidadDeTrabajo.Prestamos.ObtenerQueVencenEntre(hoy, hoy.AddDays(7));

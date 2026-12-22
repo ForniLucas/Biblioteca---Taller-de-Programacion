@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Biblioteca.Dominio;
 
 namespace Biblioteca.Datos
@@ -11,6 +12,6 @@ namespace Biblioteca.Datos
         /// Busca ejemplares disponibles por título o autor de su libro.
         /// </summary>
       
-        Ejemplar[] BuscarDisponibles(string texto);
+        List<Ejemplar> BuscarDisponibles(string texto);
     }
 }

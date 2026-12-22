@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Biblioteca.Servicios;
 using Biblioteca.UI.Estilo;
@@ -33,6 +34,7 @@ namespace Biblioteca.UI.Formularios
             ServicioPrestamo servicioPrestamo, ServicioNotificacion servicioNotificacion)
         {
             InitializeComponent();
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             this.servicioUsuario = servicioUsuario;
             this.servicioLibro = servicioLibro;
             this.servicioPrestamo = servicioPrestamo;
@@ -62,16 +64,58 @@ namespace Biblioteca.UI.Formularios
         /// Cuando la ventana ya está a la vista, arranca el Timer y envía los avisos pendientes.
         /// </summary>
         /// <param name="e">Datos del evento.</param>
-        protected override void OnShown(EventArgs e)
+        protected override async void OnShown(EventArgs e)
         {
             base.OnShown(e);
             timerAvisos.Start();
-            servicioNotificacion.EnviarPendientes();
+            await EnviarAvisos();
         }
 
-        private void timerAvisos_Tick(object sender, EventArgs e)
+        private async void timerAvisos_Tick(object sender, EventArgs e)
         {
-            servicioNotificacion.EnviarPendientes();
+            await EnviarAvisos();
+        }
+
+        /// <summary>
+        /// Envía los avisos pendientes mientras la ventana se sigue usando. Si al terminar está abierta
+        /// Notificaciones, le actualiza la lista.
+        /// </summary>
+        private async Task EnviarAvisos()
+        {
+            await servicioNotificacion.EnviarPendientes();
+            (pantallaActual as FormNotificaciones)?.CargarRegistro();
+        }
+
+        /// <summary>
+        /// Si se están enviando avisos, la ventana no se cierra hasta que terminen.
+        /// </summary>
+        /// <param name="e">Datos del evento; con <c>Cancel</c> se frena el cierre.</param>
+        protected override async void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+            if (!servicioNotificacion.Envio.IsCompleted)
+            {
+                e.Cancel = true;
+                await TerminarEnvio();
+                Close();
+            }
+        }
+
+        /// <summary>
+        /// Espera el envío en curso con la ventana apagada. Si la aplicación se cerrara antes, el mail que está
+        /// saliendo no quedaría registrado y se mandaría otra vez al volver a abrirla.
+        /// </summary>
+        private async Task TerminarEnvio()
+        {
+            if (!servicioNotificacion.Envio.IsCompleted)
+            {
+                pnlMenu.Enabled = false;
+                pnlContenido.Enabled = false;
+                UseWaitCursor = true;
+                lblSeccion.Text = "Terminando de enviar los avisos…";
+                // WhenAny termina aunque el envío falle: ese error ya lo muestra quien lo pidió.
+                await Task.WhenAny(servicioNotificacion.Envio);
+            }
         }
 
         private void BotonMenu_Click(object sender, EventArgs e)
@@ -143,10 +187,11 @@ namespace Biblioteca.UI.Formularios
             return null;
         }
 
-        private void btnCerrarSesion_Click(object sender, EventArgs e)
+        private async void btnCerrarSesion_Click(object sender, EventArgs e)
         {
             if (FormMensaje.Confirmar("Cerrar sesión", "Vas a volver a la pantalla para iniciar sesión.", "Cerrar sesión"))
             {
+                await TerminarEnvio();
                 Application.Restart();
             }
         }

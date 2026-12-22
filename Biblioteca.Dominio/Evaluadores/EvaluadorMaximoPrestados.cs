@@ -13,7 +13,7 @@ namespace Biblioteca.Dominio
       
         public bool Evaluar(Solicitud solicitud)
         {
-            return solicitud.PrestamosActivos.Length < maximo;
+            return solicitud.PrestamosActivos.Count < maximo;
         }
     }
 }

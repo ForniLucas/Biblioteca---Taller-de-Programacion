@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Biblioteca.Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -35,9 +36,9 @@ namespace Biblioteca.Datos.EntityFramework
         /// Trae el registro completo de avisos, del más nuevo al más viejo.
         /// </summary>
         /// <returns>Todos los avisos.</returns>
-        public Aviso[] ObtenerTodos()
+        public List<Aviso> ObtenerTodos()
         {
-            return AvisosCompletos.OrderByDescending(a => a.FechaHora).ToArray();
+            return AvisosCompletos.OrderByDescending(a => a.FechaHora).ToList();
         }
 
         /// <inheritdoc/>

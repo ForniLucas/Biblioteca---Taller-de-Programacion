@@ -31,10 +31,10 @@ namespace Biblioteca.UI.Formularios
             CultureInfo es = new CultureInfo("es-AR");
             lblFecha.Text = "Hoy es " + DateTime.Today.ToString("dddd d 'de' MMMM 'de' yyyy", es);
 
-            lblValorActivos.Text = servicioPrestamo.ObtenerActivos("").Length.ToString();
-            lblValorVencen.Text = servicioPrestamo.ObtenerProximosAVencer().Length.ToString();
-            lblValorLibros.Text = servicioLibro.Buscar("").Length.ToString();
-            lblValorUsuarios.Text = servicioUsuario.BuscarNombreApellido("").Length.ToString();
+            lblValorActivos.Text = servicioPrestamo.ObtenerActivos("").Count.ToString();
+            lblValorVencen.Text = servicioPrestamo.ObtenerProximosAVencer().Count.ToString();
+            lblValorLibros.Text = servicioLibro.Buscar("").Count.ToString();
+            lblValorUsuarios.Text = servicioUsuario.BuscarNombreApellido("").Count.ToString();
         }
 
         private void btnAccesoPrestamo_Click(object sender, EventArgs e)

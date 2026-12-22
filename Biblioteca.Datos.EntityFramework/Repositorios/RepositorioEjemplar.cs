@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Biblioteca.Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -28,9 +29,9 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Ejemplar[] ObtenerTodos()
+        public List<Ejemplar> ObtenerTodos()
         {
-            return contexto.Set<Ejemplar>().Include(e => e.Libro).OrderBy(e => e.Id).ToArray();
+            return contexto.Set<Ejemplar>().Include(e => e.Libro).OrderBy(e => e.Id).ToList();
         }
 
         /// <inheritdoc/>
@@ -46,14 +47,14 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Ejemplar[] BuscarDisponibles(string texto)
+        public List<Ejemplar> BuscarDisponibles(string texto)
         {
             string buscado = (texto ?? "").Trim().ToLower();
             return contexto.Set<Ejemplar>().Include(e => e.Libro)
                 .Where(e => e.Estado == EstadoEjemplar.Disponible)
                 .Where(e => e.Libro.Titulo.ToLower().Contains(buscado) || e.Libro.Autor.ToLower().Contains(buscado))
                 .OrderBy(e => e.Libro.Titulo).ThenBy(e => e.Id)
-                .ToArray();
+                .ToList();
         }
     }
 }

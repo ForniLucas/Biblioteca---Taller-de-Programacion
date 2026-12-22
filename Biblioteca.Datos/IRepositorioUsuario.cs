@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Biblioteca.Dominio;
 
 namespace Biblioteca.Datos
@@ -23,12 +24,12 @@ namespace Biblioteca.Datos
         /// Busca usuarios de los dos tipos por nombre o apellido.
         /// </summary>
        
-        Usuario[] Buscar(string texto);
+        List<Usuario> Buscar(string texto);
 
         /// <summary>
         /// solo usuarios simples
         /// </summary>
       
-        Simple[] BuscarUsuario(string texto);
+        List<Simple> BuscarUsuario(string texto);
     }
 }

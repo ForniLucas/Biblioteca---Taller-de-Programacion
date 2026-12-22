@@ -55,6 +55,9 @@ namespace Biblioteca.UI.Estilo
 
         private static readonly Dictionary<string, Image> cache = new Dictionary<string, Image>();
 
+        /// <summary>Carpeta con las portadas ya descargadas, junto al ejecutable.</summary>
+        private static readonly string carpetaPortadas = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "portadas");
+
         /// <summary>
         /// Devuelve la imagen embebida con el nombre indicado, o null si no existe
         /// </summary>
@@ -85,27 +88,64 @@ namespace Biblioteca.UI.Estilo
         }
 
         /// <summary>
-        /// Descarga una imagen de internet, por ejemplo la portada de un libro, sin congelar la pantalla.
+        /// Devuelve la portada de un libro guardada en el disco, o null si todavía no se descargó.
         /// </summary>
-    
-        public static async Task<Image> Descargar(string direccion)
+        public static Image CargarPortada(string idCatalogo)
+        {
+            try
+            {
+                string archivo = Path.Combine(carpetaPortadas, idCatalogo + ".jpg");
+                return File.Exists(archivo) ? Image.FromStream(new MemoryStream(File.ReadAllBytes(archivo))) : null;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+            {
+                // Si el archivo está dañado o no se puede leer, se descarga de nuevo.
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Descarga la portada de un libro en otro hilo, sin congelar la pantalla, y la guarda en el disco
+        /// para no volver a pedirla.
+        /// </summary>
+        public static async Task<Image> DescargarPortada(string idCatalogo, string direccion)
         {
             if (direccion == null)
             {
                 return null;
             }
 
+            return await Task.Run(() =>
+            {
+                try
+                {
+                    using (WebClient cliente = new WebClient())
+                    {
+                        byte[] datos = cliente.DownloadData(direccion);
+                        Image portada = Image.FromStream(new MemoryStream(datos));
+                        GuardarPortada(idCatalogo, datos);
+                        return portada;
+                    }
+                }
+                catch (Exception ex) when (ex is WebException || ex is ArgumentException)
+                {
+                    return null;
+                }
+            });
+        }
+
+        private static void GuardarPortada(string idCatalogo, byte[] datos)
+        {
             try
             {
-                using (WebClient cliente = new WebClient())
-                {
-                    return Image.FromStream(new MemoryStream(await cliente.DownloadDataTaskAsync(direccion)));
-                }
+                Directory.CreateDirectory(carpetaPortadas);
+                File.WriteAllBytes(Path.Combine(carpetaPortadas, idCatalogo + ".jpg"), datos);
             }
-            catch (Exception ex) when (ex is WebException || ex is ArgumentException)
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException
+                || ex is ArgumentException || ex is NotSupportedException)
             {
-               
-                return null;
+                // Sin permiso para escribir, o si el id de otro catálogo no sirve como nombre de archivo,
+                // la portada se muestra igual y se vuelve a pedir la próxima vez.
             }
         }
     }

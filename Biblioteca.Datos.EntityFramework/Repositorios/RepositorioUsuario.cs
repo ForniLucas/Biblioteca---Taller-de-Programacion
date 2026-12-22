@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Biblioteca.Dominio;
 using Microsoft.EntityFrameworkCore;
@@ -27,9 +28,9 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Usuario[] ObtenerTodos()
+        public List<Usuario> ObtenerTodos()
         {
-            return contexto.Set<Usuario>().OrderBy(u => u.Apellido).ThenBy(u => u.Nombre).ToArray();
+            return contexto.Set<Usuario>().OrderBy(u => u.Apellido).ThenBy(u => u.Nombre).ToList();
         }
 
         /// <inheritdoc/>
@@ -57,23 +58,23 @@ namespace Biblioteca.Datos.EntityFramework
         }
 
         /// <inheritdoc/>
-        public Usuario[] Buscar(string texto)
+        public List<Usuario> Buscar(string texto)
         {
             string buscado = (texto ?? "").Trim().ToLower();
             return contexto.Set<Usuario>()
                 .Where(u => u.Nombre.ToLower().Contains(buscado) || u.Apellido.ToLower().Contains(buscado))
                 .OrderBy(u => u.Apellido).ThenBy(u => u.Nombre)
-                .ToArray();
+                .ToList();
         }
 
         /// <inheritdoc/>
-        public Simple[] BuscarUsuario(string texto)
+        public List<Simple> BuscarUsuario(string texto)
         {
             string buscado = (texto ?? "").Trim().ToLower();
             return contexto.Set<Usuario>().OfType<Simple>()
                 .Where(u => u.Nombre.ToLower().Contains(buscado) || u.Apellido.ToLower().Contains(buscado))
                 .OrderBy(u => u.Apellido).ThenBy(u => u.Nombre)
-                .ToArray();
+                .ToList();
         }
     }
 }
